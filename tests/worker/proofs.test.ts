@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 
 const PROJECT = "demo-panelista-test";
 const NUMBER = "123456789";
-const SITE = "https://panelista.vercel.app";
+const SITE = "https://panelista.riecodes.com";
 const b64 = (x: string | Uint8Array) => Buffer.from(x).toString("base64url");
 const rsa = () => crypto.subtle.generateKey({ name: "RSASSA-PKCS1-v1_5", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" }, true, ["sign", "verify"]);
 const google = await rsa(); // stands in for Google's signing key: its public half is what the JWKS endpoints serve below
@@ -140,7 +140,7 @@ test("read and delete: only an admin reads; the owner or an admin deletes; keys 
 test("CORS: only the configured origins are answered", async () => {
   const ok = await call("OPTIONS", "/proofs", { headers: { origin: SITE } });
   assert.deepEqual([ok.status, ok.res.headers.get("access-control-allow-origin")], [204, SITE]);
-  for (const origin of ["https://evil.example", "https://panelista.vercel.app.evil.example", "null", ""]) {
+  for (const origin of ["https://evil.example", "https://panelista.riecodes.com.evil.example", "null", ""]) {
     const res = (await call("OPTIONS", "/proofs", { headers: { origin } })).res;
     assert.equal(res.headers.get("access-control-allow-origin"), null, origin);
   }

@@ -7,7 +7,7 @@ import { z } from "zod";
 // browser session on our site cannot read or write it.
 const schema = z.object({ turnstile: z.string().min(10).max(4096) });
 const TTL = 60 * 60 * 1000;
-const ALLOWED_HOSTS = new Set(["panelista.vercel.app", "localhost"]);
+const ALLOWED_HOSTS = new Set([new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://panelista.riecodes.com").hostname, "localhost"]);
 
 export const POST = route(
   async (req) => {

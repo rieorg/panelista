@@ -78,7 +78,7 @@ function Certificate({ id }: { id: string }) {
         <div className="flex max-w-md flex-col gap-1 border-t border-line pt-6 text-xs text-muted">
           <p>{t("certNote")}</p>
           <p>{t("certRef", { id })}</p>
-          <p className="break-all">{t("certVerify", { url: `${process.env.NEXT_PUBLIC_SITE_URL ?? "https://panelista.vercel.app"}/c/${id}` })}</p>
+          <p className="break-all">{t("certVerify", { url: `${process.env.NEXT_PUBLIC_SITE_URL ?? "https://panelista.riecodes.com"}/c/${id}` })}</p>
         </div>
       </article>
     </div>

@@ -9,7 +9,7 @@ const { getAuth } = require("firebase-admin/auth");
 const { getFirestore } = require("firebase-admin/firestore");
 
 const KEY = process.argv[2];
-const SITE = "https://panelista.vercel.app";
+const SITE = "https://panelista.riecodes.com";
 const WORKER = "https://panelista-worker.eirmonpaculan11.workers.dev";
 const PROJECT = "panelista-riecodes";
 initializeApp({ credential: cert(require(process.env.GOOGLE_APPLICATION_CREDENTIALS)) });

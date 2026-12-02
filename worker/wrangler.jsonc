@@ -11,9 +11,9 @@
   "vars": {
     "FIREBASE_PROJECT_ID": "panelista-riecodes",
     "FIREBASE_PROJECT_NUMBER": "580867277489",
-    "ALLOWED_ORIGINS": "https://panelista.vercel.app,https://panelista.eirmonpaculan11.workers.dev",
-    "APP_URL": "https://panelista.eirmonpaculan11.workers.dev"
+    "ALLOWED_ORIGINS": "https://panelista.riecodes.com",
+    "APP_URL": "https://panelista.riecodes.com"
   }
-  // Secrets (wrangler secret put): SA_CLIENT_EMAIL, SA_PRIVATE_KEY, CRON_SECRET (same value as in Vercel).
+  // Secrets (wrangler secret put): SA_CLIENT_EMAIL, SA_PRIVATE_KEY, CRON_SECRET (same value as in the app Worker).
   // Local dev: put ALLOWED_ORIGINS="http://localhost:3000" and APP_URL="http://localhost:3000" in worker/.dev.vars.
 }

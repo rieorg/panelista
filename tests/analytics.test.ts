@@ -32,7 +32,7 @@ test("paths fold into page groups, so no profile, project or request id is ever 
 });
 
 test("the source is our own tag first, then the app that opened the page, then the referrer", () => {
-  const HOST = "panelista.vercel.app";
+  const HOST = "panelista.riecodes.com";
   const CHROME = "Mozilla/5.0 (Linux; Android 14; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Mobile Safari/537.36";
   const src = (search = "", referrer = "", ua = CHROME) => sourceOf(search, referrer, ua, HOST);
 

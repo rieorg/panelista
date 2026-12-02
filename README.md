@@ -6,7 +6,7 @@ Marketplace style: profiles, star ratings both ways, a Verified badge, and an
 in-app chat per evaluation request. Sign in with Google or email + password
 (email must be verified before any write).
 
-Live: https://panelista.vercel.app
+Live: https://panelista.riecodes.com
 
 **Looking for maintainers, contributors and promoters**, especially students who
 know (or want to learn) Next.js, Firebase and Cloudflare Workers. Local dev runs
@@ -28,7 +28,7 @@ Browser (Next.js 16 client, Taglish/English)
   |  App Check: invisible Cloudflare Turnstile -> /api/appcheck -> 1 h App Check token
   |  realtime reads + chat writes (Firestore SDK, guarded by firestore.rules + App Check)
   v
-Vercel, region hkg1  ── Next.js route handlers /api/*  ── firebase-admin ──> Firestore (asia-east1)
+Cloudflare Worker panelista (OpenNext)  ── Next.js route handlers /api/*  ── Firestore REST ──> Firestore (asia-east1)
   |  all other writes: validated (zod), rate limited, transactional
   v
 Cloudflare Worker panelista-worker
@@ -53,8 +53,8 @@ Email notifications (`src/lib/mail.ts`, Gmail SMTP with an app password in
   evaluator who lets 2 invites in a row expire is set to Away (accepting off) and told how to come back.
 
 Why this split: Firebase stays on the free Spark plan (no Cloud Functions, no
-Firebase Storage, no TTL), Workers KV needs no card (R2 does), and Vercel serves
-the app. The Worker uses its own service account with only `roles/datastore.user`.
+Firebase Storage, no TTL), Workers KV needs no card (R2 does), and a second Worker
+(OpenNext) serves the app at panelista.riecodes.com. The Worker uses its own service account with only `roles/datastore.user`.
 
 ### Data (Firestore)
 
@@ -115,14 +115,16 @@ Details, checks and the admin setup are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Deploy (maintainers)
 
-Production env vars (Vercel): `NEXT_PUBLIC_FIREBASE_API_KEY`, `NEXT_PUBLIC_FIREBASE_PROJECT_ID`,
-`NEXT_PUBLIC_FIREBASE_APP_ID`, `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN`, `FIREBASE_AUTH_HOST`,
-`NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_WORKER_URL`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY`,
-`TURNSTILE_SECRET` and `FIREBASE_SERVICE_ACCOUNT_B64` (base64 of the admin
-service-account JSON). Never set the `*_EMULATOR_HOST` vars there.
+Build-time env (public, set in the shell for `npm run deploy`; they beat `.env.local`):
+`NEXT_PUBLIC_FIREBASE_API_KEY`, `NEXT_PUBLIC_FIREBASE_PROJECT_ID`, `NEXT_PUBLIC_FIREBASE_APP_ID`,
+`NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=panelista.riecodes.com`, `FIREBASE_AUTH_HOST`,
+`NEXT_PUBLIC_SITE_URL=https://panelista.riecodes.com`, `NEXT_PUBLIC_WORKER_URL`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY`.
+Worker secrets (`npx wrangler secret put`): `TURNSTILE_SECRET`, `CRON_SECRET`, `SMTP_USER`, `SMTP_PASSWORD`
+and `FIREBASE_SERVICE_ACCOUNT_B64` (base64 of the admin service-account JSON).
+Never set the `*_EMULATOR_HOST` vars there.
 
 ```bash
-vercel deploy --prod                                  # app
+npm run deploy                                        # app (panelista.riecodes.com)
 firebase deploy --only firestore --project panelista-riecodes  # rules + indexes
 cd worker && npx wrangler deploy                      # worker + cron
 ```

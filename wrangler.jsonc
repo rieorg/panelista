@@ -14,5 +14,7 @@
       "service": "panelista"
     }
   ],
+  "workers_dev": true,
+  "routes": [{ "pattern": "panelista.riecodes.com", "custom_domain": true }],
   "observability": { "enabled": true }
 }

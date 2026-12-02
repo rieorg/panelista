@@ -6,7 +6,7 @@ interface __BaseEnv_Env {
 	UPLOAD_LIMIT: RateLimit;
 	FIREBASE_PROJECT_ID: "panelista-riecodes";
 	FIREBASE_PROJECT_NUMBER: "580867277489";
-	ALLOWED_ORIGINS: "https://panelista.vercel.app";
+	ALLOWED_ORIGINS: "https://panelista.riecodes.com";
 }
 declare namespace Cloudflare {
 	interface GlobalProps {

@@ -8,7 +8,7 @@ const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin
 // Step numbers and counters (font-mono). Not preloaded: only pages that show one fetch it.
 const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"], weight: ["400", "500"], preload: false });
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://panelista.vercel.app";
+const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://panelista.riecodes.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
