@@ -2,7 +2,7 @@ import "server-only";
 import { cert, getApps, initializeApp } from "firebase-admin/app";
 import { getAppCheck } from "firebase-admin/app-check";
 import { getAuth, type DecodedIdToken } from "firebase-admin/auth";
-import { db as firestore, FieldValue } from "@/lib/firestore";
+import { accessToken, db as firestore, FieldValue } from "@/lib/firestore";
 import { NextResponse } from "next/server";
 import { ZodError } from "zod";
 
@@ -15,7 +15,11 @@ export function app() {
   if (getApps().length) return getApps()[0];
   if (EMULATED) return initializeApp({ projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID });
   const sa = JSON.parse(Buffer.from(process.env.FIREBASE_SERVICE_ACCOUNT_B64 ?? "", "base64").toString("utf8"));
-  return initializeApp({ credential: cert(sa), projectId: sa.project_id });
+  // cert() still signs App Check tokens locally, but its own OAuth refresh fails on Workers
+  // ("Could not refresh access token"), so it borrows the WebCrypto token from firestore.ts.
+  const credential = cert(sa);
+  credential.getAccessToken = async () => ({ access_token: await accessToken(), expires_in: 600 });
+  return initializeApp({ credential, projectId: sa.project_id });
 }
 
 export const db = firestore;
