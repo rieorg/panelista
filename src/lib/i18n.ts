@@ -27,6 +27,9 @@ export const STRINGS = {
   loadMore: ["Load more", "Load more"],
   optional: ["optional", "optional"],
 
+  heroArt: ["Tatlong student nagpe-present ng capstone sa panel ng tatlong evaluator", "Three students present their capstone to a panel of three evaluators"],
+  topPanelistas: ["Top Panelistas", "Top Panelistas"],
+  heroEvals: ["{n} eval{s}", "{n} eval{s}"],
   heroTitle: ["Need mo ng IT expert evaluator? Nandito sila.", "Need IT expert evaluators? They're here."],
   heroSub: [
     "Find IT professionals para i-evaluate capstone mo. May ratings at Verified badge.",

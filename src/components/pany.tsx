@@ -13,6 +13,7 @@ const POSES = {
   thinking: [241, 400],
   certificate: [257, 400],
   grading: [315, 400],
+  present: [216, 400],
 } as const;
 export type Pose = keyof typeof POSES;
 
