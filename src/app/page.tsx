@@ -33,7 +33,8 @@ export default function Home() {
   const beHref = user ? "/me?tab=profile&role=evaluator" : "/login?next=%2Fme%3Ftab%3Dprofile%26role%3Devaluator";
   return (
     <div className="flex flex-col gap-14 py-4 sm:gap-20 sm:py-8">
-      <section className="grid items-center gap-8 md:grid-cols-2 md:gap-12">
+      {/* grid-cols-1 (minmax(0, 1fr)): an implicit auto column would grow to the cards' full width on phones. */}
+      <section className="grid grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-12">
         <div className="flex flex-col gap-5">
           <p className="text-sm font-medium text-brand-dark">{t("freeNote")}</p>
           <h1 className="text-4xl leading-[1.1] font-bold tracking-tight sm:text-5xl">{t("heroTitle")}</h1>
