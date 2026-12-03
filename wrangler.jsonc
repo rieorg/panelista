@@ -15,6 +15,6 @@
     }
   ],
   "workers_dev": true,
-  "routes": [{ "pattern": "panelista.riecodes.com", "custom_domain": true }],
+  "routes": [{ "pattern": "panelista.site", "custom_domain": true }, { "pattern": "panelista.riecodes.com", "custom_domain": true }],
   "observability": { "enabled": true }
 }

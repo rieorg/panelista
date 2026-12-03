@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mailHtml, mails, type MailReq } from "../src/lib/mail.ts";
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://panelista.riecodes.com";
+const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://panelista.site";
 const invite: MailReq = { id: "p1_E", projectTitle: "Barangay Health Records", studentUid: "S", studentName: "Juan Dela Cruz", evaluatorUid: "E", evaluatorName: "Ana Reyes", initiatedBy: "student" };
 const offer: MailReq = { ...invite, initiatedBy: "evaluator" };
 

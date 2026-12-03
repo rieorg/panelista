@@ -154,19 +154,19 @@ test("only a Google account photo is kept as an avatar", () => {
 });
 
 test("after sign-in: ?next= only ever leads to a path on this site", () => {
-  const site = "https://panelista.riecodes.com";
+  const site = "https://panelista.site";
   const go = (raw: string | null) => safeNext(raw, site);
   assert.equal(go(null), "/me");
   assert.equal(go(""), "/me");
   assert.equal(go("/inbox/p1_E?tab=chat"), "/inbox/p1_E?tab=chat");
   assert.equal(go("/p/abc"), "/p/abc");
-  for (const raw of ["https://evil.example/", "//evil.example", "/\\evil.example", "\\\\evil.example", "javascript:alert(1)", "data:text/html,x", "https://panelista.riecodes.com.evil.example/", "https://panelista.riecodes.com@evil.example/"])
+  for (const raw of ["https://evil.example/", "//evil.example", "/\\evil.example", "\\\\evil.example", "javascript:alert(1)", "data:text/html,x", "https://panelista.site.evil.example/", "https://panelista.site@evil.example/"])
     assert.equal(go(raw), "/me", raw);
   // Same origin, but the path itself starts with "//": handed to the router it means another host.
-  for (const raw of ["https://panelista.riecodes.com//evil.example", "/x/..//evil.example", "/\t/evil.example", "https://panelista.riecodes.com///evil.example/a?b=1"]) {
+  for (const raw of ["https://panelista.site//evil.example", "/x/..//evil.example", "/\t/evil.example", "https://panelista.site///evil.example/a?b=1"]) {
     const next = go(raw);
     assert.equal(new URL(next, `${site}/login`).origin, site, `${raw} -> ${next}`);
     assert.match(next, /^\/(?!\/)/, raw);
   }
-  assert.equal(go("https://panelista.riecodes.com//evil.example"), "/evil.example");
+  assert.equal(go("https://panelista.site//evil.example"), "/evil.example");
 });

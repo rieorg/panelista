@@ -7,7 +7,7 @@
   "redirects": [
     {
       "source": "/(.*)",
-      "destination": "https://panelista.riecodes.com/$1",
+      "destination": "https://panelista.site/$1",
       "permanent": true
     }
   ]

@@ -14,13 +14,13 @@ const evaluators = await import("../src/app/api/evaluators/route.ts");
 const projects = await import("../src/app/api/projects/route.ts");
 
 type Handler = (req: Request, ctx: { params: Promise<Record<string, string>> }) => Promise<Response>;
-const SITE = "https://panelista.riecodes.com";
+const SITE = "https://panelista.site";
 
 async function call(handler: Handler, init: RequestInit = {}, url = `${SITE}/api/x`) {
   const res = await handler(new Request(url, init), { params: Promise.resolve({}) });
   return { status: res.status, json: (await res.json()) as Record<string, unknown> };
 }
-const post = (headers: Record<string, string> = {}, data: unknown = {}) => ({ method: "POST", headers: { "x-forwarded-host": "panelista.riecodes.com", ...headers }, body: JSON.stringify(data) });
+const post = (headers: Record<string, string> = {}, data: unknown = {}) => ({ method: "POST", headers: { "x-forwarded-host": "panelista.site", ...headers }, body: JSON.stringify(data) });
 const open = (fn: (req: Request) => Promise<unknown> = async () => undefined) => route(fn, { appCheck: false });
 
 test("a handler's result becomes JSON; nothing returned means { ok: true }", async () => {
@@ -31,13 +31,13 @@ test("a handler's result becomes JSON; nothing returned means { ok: true }", asy
 test("state-changing requests from another site are refused before the handler runs", async () => {
   let ran = 0;
   const h = open(async () => void ran++);
-  for (const origin of ["https://evil.example", "https://panelista.riecodes.com.evil.example", "https://panelista.riecodes.com:8443", "http://localhost:3000", "null"]) {
+  for (const origin of ["https://evil.example", "https://panelista.site.evil.example", "https://panelista.site:8443", "http://localhost:3000", "null"]) {
     assert.deepEqual(await call(h, post({ origin })), { status: 403, json: { error: "bad-origin" } }, origin);
   }
   assert.equal(ran, 0);
   assert.equal((await call(h, post({ origin: SITE }))).status, 200, "our own origin passes");
   assert.equal((await call(h, post())).status, 200, "no Origin header (not a browser): the ID token still gates it");
-  assert.equal((await call(h, { headers: { origin: "https://evil.example", "x-forwarded-host": "panelista.riecodes.com" } })).status, 200, "GET changes nothing, so it is not origin-checked");
+  assert.equal((await call(h, { headers: { origin: "https://evil.example", "x-forwarded-host": "panelista.site" } })).status, 200, "GET changes nothing, so it is not origin-checked");
   assert.equal(ran, 3);
 });
 
@@ -75,7 +75,7 @@ test("errors map to stable codes and never leak internals", async (t) => {
   assert.equal(issues.length, 5, "at most 5 issues go back");
   assert.deepEqual(issues[0].path, ["a"], "the first bad field is named, so the form can point at it");
 
-  const badJson = { method: "POST", headers: { "x-forwarded-host": "panelista.riecodes.com" }, body: "{not json" };
+  const badJson = { method: "POST", headers: { "x-forwarded-host": "panelista.site" }, body: "{not json" };
   assert.deepEqual(await call(open(async (req) => body(req)), badJson), { status: 400, json: { error: "bad-json" } });
   assert.equal(logged.mock.callCount(), 0, "client mistakes are not logged as server errors");
 

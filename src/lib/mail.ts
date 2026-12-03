@@ -7,7 +7,7 @@ import { adminAuth } from "./server";
 // Email notifications: Gmail SMTP with an app password on SMTP_USER. Without
 // SMTP_USER and SMTP_PASSWORD (local dev, forks) nothing is sent.
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://panelista.riecodes.com";
+const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://panelista.site";
 
 export type Note = { uid: string; subject: string; text: string };
 

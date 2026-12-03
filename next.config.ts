@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 // Firebase Auth handler is proxied through our own origin so the Google
-// sign-in screen says "panelista.riecodes.com" and works without third-party
+// sign-in screen says "panelista.site" and works without third-party
 // cookies (Safari, Chrome 3PC phase-out).
 const FIREBASE_AUTH_HOST = process.env.FIREBASE_AUTH_HOST ?? `${process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID}.firebaseapp.com`;
 
@@ -71,9 +71,9 @@ const nextConfig: NextConfig = {
       { source: "/brand/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }] },
     ];
   },
-  // The old workers.dev host keeps shared links working (panelista.vercel.app redirects in vercel.json).
+  // Old hosts keep shared links working (panelista.vercel.app redirects in vercel.json).
   async redirects() {
-    return [{ source: "/:path*", has: [{ type: "host", value: "panelista.eirmonpaculan11.workers.dev" }], destination: "https://panelista.riecodes.com/:path*", permanent: true }];
+    return ["panelista.riecodes.com", "panelista.eirmonpaculan11.workers.dev"].map((value) => ({ source: "/:path*", has: [{ type: "host" as const, value }], destination: "https://panelista.site/:path*", permanent: true }));
   },
   async rewrites() {
     return [{ source: "/__/auth/:path*", destination: `https://${FIREBASE_AUTH_HOST}/__/auth/:path*` }];
